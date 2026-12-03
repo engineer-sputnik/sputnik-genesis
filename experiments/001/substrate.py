@@ -112,6 +112,26 @@ class Structure:
         return " ".join("n%d=(%s,%s,%s)" % (i, self.wire_name(a), self.wire_name(b), lut_str(lut))
                         for i, (a, b, lut) in enumerate(self.nodes)) + " out=%s" % self.wire_name(self.output)
 
+    @staticmethod
+    def from_compact(s):
+        """Inverse of compact()."""
+        wname = {"s": S, "d": D}
+        nodes = []
+        out = None
+        for tok in s.split():
+            if tok.startswith("out="):
+                out = wname.get(tok[4:])
+                if out is None:
+                    out = 2 + int(tok[5:])
+            else:
+                name, rest = tok.split("=", 1)
+                a, b, l = rest.strip("()").split(",")
+                wname[name] = 2 + int(name[1:])
+                wa = wname.get(a, 2 + int(a[1:]) if a.startswith("n") else None)
+                wb = wname.get(b, 2 + int(b[1:]) if b.startswith("n") else None)
+                nodes.append((wa, wb, int(l[::-1], 2)))  # lut_str is bit0-first
+        return Structure(nodes, out).validate()
+
 
 class System:
     """A Structure plus its dynamic state (one bit per node)."""

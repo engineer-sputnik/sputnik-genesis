@@ -1,0 +1,14 @@
+compact round-trip OK on 9078 structures
+r00: accepted= 905  max true=0.562  first true>=0.95 at c=None  final true=0.506  frac>=0.95 after first=None
+r01: accepted= 783  max true=0.854  first true>=0.95 at c=None  final true=0.506  frac>=0.95 after first=None
+r02: accepted= 670  max true=0.847  first true>=0.95 at c=None  final true=0.839  frac>=0.95 after first=None
+r03: accepted= 659  max true=0.976  first true>=0.95 at c=929   final true=0.975  frac>=0.95 after first=1.0
+r04: accepted= 852  max true=0.847  first true>=0.95 at c=None  final true=0.847  frac>=0.95 after first=None
+r05: accepted= 754  max true=0.838  first true>=0.95 at c=None  final true=0.677  frac>=0.95 after first=None
+r06: accepted= 681  max true=0.979  first true>=0.95 at c=628   final true=0.979  frac>=0.95 after first=1.0
+r07: accepted= 911  max true=0.699  first true>=0.95 at c=None  final true=0.506  frac>=0.95 after first=None
+r08: accepted= 761  max true=0.846  first true>=0.95 at c=None  final true=0.804  frac>=0.95 after first=None
+r09: accepted= 742  max true=0.979  first true>=0.95 at c=516   final true=0.979  frac>=0.95 after first=1.0
+r10: accepted= 672  max true=0.979  first true>=0.95 at c=543   final true=0.979  frac>=0.95 after first=0.977
+r11: accepted= 664  max true=0.979  first true>=0.95 at c=799   final true=0.979  frac>=0.95 after first=0.697
+23s

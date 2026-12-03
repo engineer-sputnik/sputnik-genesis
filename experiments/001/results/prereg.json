@@ -1,0 +1,51 @@
+{
+ "master_seed": 20261203,
+ "run_seeds": [
+  20261203,
+  20261204,
+  20261205,
+  20261206,
+  20261207,
+  20261208,
+  20261209,
+  20261210,
+  20261211,
+  20261212,
+  20261213,
+  20261214
+ ],
+ "n_runs": 12,
+ "n_candidates": 1000,
+ "max_nodes": 12,
+ "train_episodes": 64,
+ "test_episodes": 2048,
+ "lengths_main": [
+  1,
+  2,
+  3
+ ],
+ "lengths_transfer": [
+  4,
+  5,
+  6
+ ],
+ "test_seed_main": 7001,
+ "test_seed_transfer": 7002,
+ "trace_seed": 9001,
+ "train_seed_rule": "(run_seed * 1000003 + candidate) mod 2^32",
+ "acceptance": "candidate >= parent on the same fresh 64-episode stream (ties accepted)",
+ "mutation_ops": [
+  "add",
+  "remove",
+  "rewire_in",
+  "rewire_out",
+  "change_fn (uniform among valid, single step)"
+ ],
+ "strong_result_rule": "main >= 0.95 in >= 1 run; initial ~0.50; state_destroyed in [0.45, 0.55]",
+ "env": {
+  "git_head": "c5d151c51b7298a2ba4c301f6c819cfc28335d8c",
+  "python": "3.13.18",
+  "nixpkgs_rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+  "platform": "Linux-7.0.1-x86_64-with-glibc2.42"
+ }
+}
