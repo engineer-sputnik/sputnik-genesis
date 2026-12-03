@@ -149,9 +149,9 @@ def main():
             st = Structure.from_json(run["final"]["structure"])
             c = causal_test3(st, run["final_ident"], ms)
             out["causal"].append({"group": run["group"], "run": run["run"], **c})
-            print("causal %s r%02d: %s | target=%s pol=%s depends=%.3f nat=%.3f opp=%.3f | core_dep=%s" % (
-                run["group"], run["run"], c["classification"], c.get("target"), c.get("polarity"), c.get("output_depends_on_target", -1),
-                c.get("acc_forced_natural", -1), c.get("acc_forced_opposite", -1), c.get("core_dependence", {}).get("depends_on_former_core")), flush=True)
+            print("causal %s r%02d: %s | carriers=%s used=%s | %s" % (
+                run["group"], run["run"], c["classification"], c.get("carriers"), c.get("used"),
+                {u: {k: v[k] for k in ("polarity", "output_depends", "acc_forced_natural", "acc_forced_opposite", "depends_on_former_core", "reads_A1_directly", "in")} for u, v in c.get("per_carrier", {}).items()} if c.get("per_carrier") else ""), flush=True)
     # symmetric diagnostic on G002's saved A r0 heir (classification of G002 unchanged)
     g2a0 = next(r for r in G2["runs"] if r["group"] == "A" and r["run"] == 0)
     out["g002_symmetric_diagnostic"] = {"note": "polarity-aware test applied to G002 A r0 final; G002 classification unchanged",
@@ -230,11 +230,16 @@ def write_summary(out, G2):
             r["checkpoints"][0]["g001_external"], r["checkpoints"][-1]["g001_external"]))
     L.append("")
     for c in out.get("causal", []):
-        L.append("causal %s r%02d: %s | target=%s pol=%s | depends=%.3f nat=%.3f opp=%.3f | all four core present=%s | core ablation=%s | carriers=%s" % (
-            c["group"], c["run"], c["classification"], c.get("target"), c.get("polarity"), c.get("output_depends_on_target", -1),
-            c.get("acc_forced_natural", -1), c.get("acc_forced_opposite", -1), c.get("all_four_core_present"), c.get("core_dependence", {}).get("ablated"), c.get("carriers")))
+        L.append("causal %s r%02d: %s | all four core present=%s | used=%s | A1 preserved-but-unused=%s" % (c["group"], c["run"], c["classification"], c.get("all_four_core_present"), c.get("used"), c.get("A1_preserved_unused")))
+        for idn, v in c.get("per_carrier", {}).items():
+            L.append("   carrier %-5s pol=%-6s strength=%.3f in=%s | depends=%.3f nat=%.3f opp=%.3f used=%s | core_dep=%s ablation=%s reads_A1=%s" % (
+                idn, v["polarity"], v["strength"], v["in"], v["output_depends"], v["acc_forced_natural"], v["acc_forced_opposite"], v["causally_used"],
+                v["depends_on_former_core"], v["core_ablation"], v["reads_A1_directly"]))
     d = out.get("g002_symmetric_diagnostic", {})
-    L.append("G002 A r0 symmetric diagnostic: %s | target=%s pol=%s | core ablation=%s" % (d.get("classification"), d.get("target"), d.get("polarity"), d.get("core_dependence", {}).get("ablated")))
+    L.append("G002 A r0 symmetric diagnostic: %s | used=%s" % (d.get("classification"), d.get("used")))
+    for idn, v in d.get("per_carrier", {}).items():
+        L.append("   carrier %-5s pol=%-6s strength=%.3f in=%s | depends=%.3f nat=%.3f opp=%.3f used=%s | core_dep=%s ablation=%s" % (
+            idn, v["polarity"], v["strength"], v["in"], v["output_depends"], v["acc_forced_natural"], v["acc_forced_opposite"], v["causally_used"], v["depends_on_former_core"], v["core_ablation"]))
     open("results/summary.txt", "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 

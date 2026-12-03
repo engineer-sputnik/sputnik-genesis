@@ -91,39 +91,49 @@ def _cf_rows(st, stream, j):
 
 
 def causal_test3(st, ident, stream):
-    """Polarity-aware causal test on the query tick. Target: A1 if it is a carrier, else the first carrier."""
+    """Polarity-aware causal test on the query tick, applied to EVERY carrier (strength >= 0.99);
+    classification follows the causally used carrier(s). Criteria per carrier: forcing in {0,1}
+    changes the output on >= 95 % of episodes; forcing the natural encoding of b -> correct >= 95 %;
+    forcing the opposite -> incorrect >= 95 %. Link to the former live core = LUT->0 ablation of the
+    present A0/A2/A3 nodes drops the carrier's strength below 0.99."""
     k = st.n_nodes
     pq = prequery_scan(st, stream)["node_eq_b_before_query"]
-    carriers = [(i, "b" if pq[i] >= 0.5 else "not b") for i in range(k) if _strength(pq[i]) >= CARRIER]
-    a1c = [c for c in carriers if ident[c[0]] == "A1"]
-    r = {"carriers": [(ident[i], pol) for i, pol in carriers], "all_four_core_present": [x for x in CORE if x in ident]}
-    target = a1c[0][0] if a1c else (carriers[0][0] if carriers else None)
-    if target is None:
-        r.update({"classification": "undetermined (no carrier)", "target": None})
+    carriers = [i for i in range(k) if _strength(pq[i]) >= CARRIER]
+    r = {"carriers": [(ident[i], "b" if pq[i] >= 0.5 else "not b", round(_strength(pq[i]), 4)) for i in carriers],
+         "all_four_core_present": [x for x in CORE if x in ident]}
+    if not carriers:
+        r.update({"classification": "undetermined (no carrier)", "used": []})
         return r
-    pol = "b" if pq[target] >= 0.5 else "not b"
-    rows = _cf_rows(st, stream, target)
-    n = len(rows)
+    per = {}
+    for i in carriers:
+        pol = "b" if pq[i] >= 0.5 else "not b"
+        rows = _cf_rows(st, stream, i)
+        n = len(rows)
 
-    def mean(xs):
-        return round(sum(xs) / n, 4) if n else None
-    nat = lambda b: b if pol == "b" else 1 - b   # value that encodes "bit is b" under the carrier's polarity
-    r.update({
-        "target": ident[target], "target_index": target, "polarity": pol,
-        "output_depends_on_target": mean([int(r_[4] != r_[5]) for r_ in rows]),
-        "acc_original": mean([int(r_[3] == (r_[0] ^ r_[1])) for r_ in rows]),
-        "acc_forced_natural": mean([int((r_[4] if nat(r_[0]) == 0 else r_[5]) == (r_[0] ^ r_[1])) for r_ in rows]),
-        "acc_forced_opposite": mean([int((r_[5] if nat(r_[0]) == 0 else r_[4]) == (r_[0] ^ r_[1])) for r_ in rows]),
-    })
-    used = (r["output_depends_on_target"] >= CAUSAL and r["acc_forced_natural"] >= CAUSAL
-            and r["acc_forced_opposite"] <= 1 - CAUSAL)
-    r["causally_used"] = bool(used)
-    dep = core_dependence(st, ident, target, stream)
-    r["core_dependence"] = dep
+        def mean(xs):
+            return round(sum(xs) / n, 4) if n else None
+        nat = lambda b: b if pol == "b" else 1 - b
+        dep = mean([int(r_[4] != r_[5]) for r_ in rows])
+        acc_n = mean([int((r_[4] if nat(r_[0]) == 0 else r_[5]) == (r_[0] ^ r_[1])) for r_ in rows])
+        acc_o = mean([int((r_[5] if nat(r_[0]) == 0 else r_[4]) == (r_[0] ^ r_[1])) for r_ in rows])
+        used = dep >= CAUSAL and acc_n >= CAUSAL and acc_o <= 1 - CAUSAL
+        cd = core_dependence(st, ident, i, stream)
+        a, b_, _ = st.nodes[i]
+        reads_A1 = (ident[i] != "A1") and (2 + ident.index("A1") in (a, b_) if "A1" in ident else False)
+        per[ident[i]] = {"polarity": pol, "strength": round(_strength(pq[i]), 4), "output_depends": dep,
+                         "acc_forced_natural": acc_n, "acc_forced_opposite": acc_o, "causally_used": bool(used),
+                         "depends_on_former_core": cd["depends_on_former_core"], "core_ablation": cd["ablated"],
+                         "reads_A1_directly": bool(reads_A1), "in": [st.wire_name(a), st.wire_name(b_)]}
+    r["per_carrier"] = per
+    used = [idn for idn, v in per.items() if v["causally_used"]]
+    r["used"] = used
+    r["A1_preserved_unused"] = ("A1" in per) and ("A1" not in used)
     if not used:
-        cls = "preserved, not reused" if ident[target] == "A1" else "undetermined (carrier not causally used)"
-    elif dep["depends_on_former_core"]:
-        cls = "preserved & reused" if ident[target] == "A1" else "transformed, link to former core proven"
+        cls = "preserved, not reused" if "A1" in per else "undetermined (carriers not causally used)"
+    elif "A1" in used and per["A1"]["depends_on_former_core"]:
+        cls = "preserved & reused"
+    elif any(per[u]["depends_on_former_core"] for u in used):
+        cls = "transformed, link to former core proven"
     else:
         cls = "replaced (carrier independent of former core)"
     r["classification"] = cls

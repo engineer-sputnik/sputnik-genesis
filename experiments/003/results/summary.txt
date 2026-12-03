@@ -1,0 +1,79 @@
+G003 summary  git=d22b6137e76ac5a292ec5ae46642dedeb2bdbd83 python=3.13.18 nixpkgs=02c2b5b48355961ddce5bb2b7d5dd1a56449ed65
+training S = (4*C0+C1)/(4*N0+N1); main test UNWEIGHTED on 8001 (2048 ep), strong >= 0.95; paired control G002 (same seeds)
+
+g   run | unw    w      | b,q=00 01     10     11     | L=1    L=2    L=3    | rest. stuck | trj1st.95 trj1st.80 maxU     maxW     | A1 removed / classification
+A   0   | 0.651  0.760  | 1.0    1.0    0.663  0.0    | 0.727  0.498  0.733  | ok    n     | None     321      0.695    0.807    | 959 
+A   1   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.525    0.718    | 25 
+A   2   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.529    0.728    | 163 
+A   3   | 0.482  0.490  | 0.0    1.0    1.0    0.0    | 0.497  0.488  0.463  | ok    n     | None     None     0.622    0.696    | 19 
+A   4   | 0.512  0.608  | 1.0    0.0    0.337  0.665  | 0.486  0.512  0.537  | ok    n     | None     52       0.564    0.807    | 258 
+A   5   | 0.482  0.490  | 0.0    1.0    1.0    0.0    | 0.497  0.488  0.463  | ok    n     | None     None     0.551    0.696    | 86 
+A   6   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.542    0.696    | 78 
+A   7   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.551    0.696    | 242 
+A   8   | 1.000  1.000  | 1.0    1.0    1.0    1.0    | 1.0    1.0    1.0    | ok    n     | 256      48       1.000    1.000    | None transformed, link to former core proven
+A   9   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.559    0.718    | 19 
+A   10  | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.521    0.696    | 49 
+A   11  | 0.766  0.906  | 1.0    0.0    1.0    1.0    | 0.76   0.759  0.778  | ok    n     | None     118      0.775    0.911    | 26 
+B   0   | 0.499  0.555  | 0.737  0.25   0.445  0.541  | 0.509  0.482  0.505  | ok    n     | None     813      0.825    0.836    | - 
+B   1   | 0.512  0.608  | 1.0    0.0    0.337  0.665  | 0.486  0.512  0.537  | ok    n     | None     None     0.534    0.705    | - 
+B   2   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.553    0.697    | - 
+B   3   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.529    0.607    | - 
+B   4   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.544    0.607    | - 
+B   5   | 0.482  0.490  | 0.0    1.0    1.0    0.0    | 0.497  0.488  0.463  | ok    n     | None     None     0.641    0.653    | - 
+B   6   | 0.487  0.497  | 1.0    1.0    0.0    0.0    | 0.47   0.498  0.492  | ok    n     | None     None     0.523    0.595    | - 
+B   7   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.607    0.696    | - 
+B   8   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.653    0.654    | - 
+B   9   | 0.482  0.490  | 0.0    1.0    1.0    0.0    | 0.497  0.488  0.463  | ok    n     | None     None     0.544    0.595    | - 
+B   10  | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.530    0.696    | - 
+B   11  | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.653    0.654    | - 
+C   0   | 0.482  0.490  | 0.0    1.0    1.0    0.0    | 0.497  0.488  0.463  | ok    n     | None     None     0.521    0.595    | - 
+C   1   | 0.508  0.501  | 0.0    0.348  1.0    0.674  | 0.53   0.488  0.508  | ok    n     | None     None     0.693    0.686    | - 
+C   2   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.546    0.580    | - 
+C   3   | 0.486  0.496  | 0.344  1.0    0.663  0.0    | 0.497  0.498  0.463  | ok    n     | None     None     0.576    0.597    | - 
+C   4   | 0.510  0.499  | 0.501  0.558  0.482  0.503  | 0.515  0.518  0.498  | ok    n     | None     None     0.528    0.614    | - 
+C   5   | 0.487  0.497  | 1.0    1.0    0.0    0.0    | 0.47   0.498  0.492  | ok    n     | None     None     0.521    0.587    | - 
+C   6   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.550    0.602    | - 
+C   7   | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.534    0.659    | - 
+C   8   | 0.482  0.490  | 0.0    1.0    1.0    0.0    | 0.497  0.488  0.463  | ok    n     | None     None     0.603    0.696    | - 
+C   9   | 0.493  0.498  | 0.164  0.831  0.844  0.177  | 0.529  0.488  0.463  | ok    n     | None     None     0.560    0.642    | - 
+C   10  | 0.518  0.510  | 1.0    0.0    0.0    1.0    | 0.503  0.512  0.537  | ok    n     | None     None     0.544    0.585    | - 
+C   11  | 0.515  0.609  | 1.0    0.0    0.337  0.674  | 0.503  0.504  0.537  | ok    n     | None     None     0.591    0.658    | - 
+
+A: strong (unweighted>=0.95)  1/12 [8] | final unweighted min/mean/max 0.482/0.583/1.000 | weighted 0.490/0.609/1.000 | stuck_on_b 0 | weighted>=0.75 & unweighted<0.6: 0 | all 4 (b,q)>=0.99 & L>=0.99 in successful: True
+B: strong (unweighted>=0.95)  0/12 [] | final unweighted min/mean/max 0.482/0.507/0.518 | weighted 0.490/0.517/0.608 | stuck_on_b 0 | weighted>=0.75 & unweighted<0.6: 0 | all 4 (b,q)>=0.99 & L>=0.99 in successful: True
+C: strong (unweighted>=0.95)  0/12 [] | final unweighted min/mean/max 0.482/0.503/0.518 | weighted 0.490/0.510/0.609 | stuck_on_b 0 | weighted>=0.75 & unweighted<0.6: 0 | all 4 (b,q)>=0.99 & L>=0.99 in successful: True
+restore bit-exact in all 36: True
+
+Heritage, A runs (checkpoints on 8003; polarity b/not-b, strength; dep = carrier depends on former core A0/A2/A3 by ablation):
+  G003:
+   r00 A1 removed at 959   | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=b(1.00) core=4 dep=Y | c=50   A1=b(1.00) core=4 dep=Y | c=100  A1=b(1.00) core=4 dep=Y | c=250  A1=.(0.83) core=4 | c=500  A1=b(1.00) core=4 dep=Y | c=1000 A1=-   core=2 | g001 external at c=0/1000: 0.973/0.664
+   r01 A1 removed at 25    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=3 | c=100  A1=-   core=3 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.332
+   r02 A1 removed at 163   | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=b(1.00) core=4 dep=Y | c=50   A1=b(1.00) core=4 dep=Y | c=100  A1=.(0.52) core=2 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r03 A1 removed at 19    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=1 | c=100  A1=-   core=0 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.504
+   r04 A1 removed at 258   | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=b(1.00) core=4 dep=Y | c=50   A1=b(1.00) core=4 dep=Y | c=100  A1=b(1.00) core=3 dep=Y | c=250  A1=.(0.83) core=3 | c=500  A1=-   core=2 | c=1000 A1=-   core=1 | g001 external at c=0/1000: 0.973/0.834
+   r05 A1 removed at 86    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=3 | c=50   A1=.(0.65) core=2 | c=100  A1=-   core=0 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.504
+   r06 A1 removed at 78    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=b(1.00) core=4 dep=Y | c=50   A1=b(1.00) core=4 dep=Y | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r07 A1 removed at 242   | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=b(1.00) core=4 dep=Y | c=50   A1=b(1.00) core=4 dep=Y | c=100  A1=.(0.52) core=3 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r08 A1 removed at None  | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=b(1.00) core=4 dep=Y | c=50   A1=b(1.00) core=4 dep=Y | c=100  A1=b(1.00) core=4 dep=Y | c=250  A1=b(1.00) core=4 dep=Y | c=500  A1=b(1.00) core=4 dep=Y | c=1000 A1=b(1.00) core=4 dep=Y | g001 external at c=0/1000: 0.973/0.752
+   r09 A1 removed at 19    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=3 | c=100  A1=-   core=3 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.505
+   r10 A1 removed at 49    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=4 | c=50   A1=-   core=3 | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r11 A1 removed at 26    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=4 | c=50   A1=-   core=3 | c=100  A1=-   core=3 | c=250  A1=-   core=3 | c=500  A1=-   core=3 | c=1000 A1=-   core=2 | g001 external at c=0/1000: 0.973/0.719
+  G002 (same code, saved histories):
+   r00 A1 removed at 34    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=2 | c=50   A1=-   core=0 | c=100  A1=-   core=0 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.806
+   r01 A1 removed at 25    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=2 | c=100  A1=-   core=0 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r02 A1 removed at 41    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=4 | c=50   A1=-   core=3 | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.332
+   r03 A1 removed at 17    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=2 | c=50   A1=-   core=2 | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r04 A1 removed at 213   | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.53) core=4 | c=50   A1=.(0.51) core=3 | c=100  A1=.(0.53) core=3 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r05 A1 removed at 20    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=1 | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r06 A1 removed at 20    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=2 | c=50   A1=-   core=2 | c=100  A1=-   core=2 | c=250  A1=-   core=1 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.507
+   r07 A1 removed at 4     | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=2 | c=100  A1=-   core=0 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.504
+   r08 A1 removed at 76    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=4 | c=50   A1=.(0.52) core=4 | c=100  A1=-   core=2 | c=250  A1=-   core=1 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.507
+   r09 A1 removed at 19    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=3 | c=50   A1=-   core=2 | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+   r10 A1 removed at 49    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=.(0.52) core=4 | c=50   A1=-   core=3 | c=100  A1=-   core=1 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.357
+   r11 A1 removed at 22    | c=0    A1=b(1.00) core=4 dep=Y | c=25   A1=-   core=1 | c=50   A1=-   core=1 | c=100  A1=-   core=0 | c=250  A1=-   core=0 | c=500  A1=-   core=0 | c=1000 A1=-   core=0 | g001 external at c=0/1000: 0.973/0.496
+
+causal A r08: transformed, link to former core proven | all four core present=['A0', 'A1', 'A2', 'A3'] | used=['N952'] | A1 preserved-but-unused=True
+   carrier A1    pol=b      strength=1.000 in=['n0', 'n2'] | depends=0.000 nat=1.000 opp=1.000 used=False | core_dep=True ablation={'A0': 0.5132, 'A2': 0.6592, 'A3': 0.6592} reads_A1=False
+   carrier N952  pol=b      strength=1.000 in=['n1', 'n3'] | depends=1.000 nat=1.000 opp=0.000 used=True | core_dep=True ablation={'A0': 0.5132, 'A1': 0.8291, 'A2': 0.8291, 'A3': 0.6567} reads_A1=True
+G002 A r0 symmetric diagnostic: replaced (carrier independent of former core) | used=['N27']
+   carrier N27   pol=not b  strength=1.000 in=['n1', 'n0'] | depends=1.000 nat=1.000 opp=0.000 used=True | core_dep=None ablation={}
