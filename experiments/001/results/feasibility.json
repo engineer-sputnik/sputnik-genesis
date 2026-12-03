@@ -1,0 +1,162 @@
+{
+ "question_A": "does any k-node 2-LUT structure solve the MAIN task perfectly (L in {1,2,3})?",
+ "question_B": "does any k-node 2-LUT structure HOLD the bit for L in {1..6} (a latch)?",
+ "A_main_L1_3": [
+  {
+   "k": 1,
+   "mode": "exhaustive",
+   "structures": 144,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 0.0,
+   "examples": []
+  },
+  {
+   "k": 2,
+   "mode": "exhaustive",
+   "structures": 65536,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 0.06,
+   "examples": []
+  },
+  {
+   "k": 3,
+   "mode": "exhaustive",
+   "structures": 64000000,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 66.01,
+   "examples": []
+  },
+  {
+   "k": 4,
+   "mode": "sampled",
+   "structures": 2000000,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 33.43,
+   "examples": []
+  },
+  {
+   "k": 5,
+   "mode": "sampled",
+   "structures": 2000000,
+   "perfect": 2,
+   "truncated": false,
+   "seconds": 71.67,
+   "examples": [
+    [
+     [
+      1,
+      4,
+      0
+     ],
+     [
+      1,
+      2,
+      4
+     ],
+     [
+      1,
+      3,
+      1
+     ],
+     [
+      4,
+      0,
+      1
+     ],
+     [
+      4,
+      5,
+      11
+     ]
+    ],
+    [
+     [
+      1,
+      5,
+      14
+     ],
+     [
+      0,
+      2,
+      2
+     ],
+     [
+      1,
+      4,
+      2
+     ],
+     [
+      1,
+      2,
+      12
+     ],
+     [
+      3,
+      5,
+      14
+     ]
+    ]
+   ]
+  }
+ ],
+ "B_latch_L1_6": [
+  {
+   "k": 1,
+   "mode": "exhaustive",
+   "structures": 144,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 0.0,
+   "examples": []
+  },
+  {
+   "k": 2,
+   "mode": "exhaustive",
+   "structures": 65536,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 0.09,
+   "examples": []
+  },
+  {
+   "k": 3,
+   "mode": "exhaustive",
+   "structures": 64000000,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 92.21,
+   "examples": []
+  },
+  {
+   "k": 4,
+   "mode": "sampled",
+   "structures": 2000000,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 33.61,
+   "examples": []
+  },
+  {
+   "k": 5,
+   "mode": "sampled",
+   "structures": 2000000,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 72.39,
+   "examples": []
+  },
+  {
+   "k": 6,
+   "mode": "sampled",
+   "structures": 2000000,
+   "perfect": 0,
+   "truncated": false,
+   "seconds": 167.01,
+   "examples": []
+  }
+ ]
+}

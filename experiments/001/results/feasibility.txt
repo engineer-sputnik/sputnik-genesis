@@ -1,0 +1,11 @@
+A_main_L1_3 k=1 exhaustive: 144 structures, perfect=0, 0.0s
+A_main_L1_3 k=2 exhaustive: 65536 structures, perfect=0, 0.1s
+A_main_L1_3 k=3 exhaustive: 64000000 structures, perfect=0, 66.0s
+A_main_L1_3 k=4 sampled: 2000000 structures, perfect=0, 33.4s
+A_main_L1_3 k=5 sampled: 2000000 structures, perfect=2, 71.7s
+B_latch_L1_6 k=1 exhaustive: 144 structures, perfect=0, 0.0s
+B_latch_L1_6 k=2 exhaustive: 65536 structures, perfect=0, 0.1s
+B_latch_L1_6 k=3 exhaustive: 64000000 structures, perfect=0, 92.2s
+B_latch_L1_6 k=4 sampled: 2000000 structures, perfect=0, 33.6s
+B_latch_L1_6 k=5 sampled: 2000000 structures, perfect=0, 72.4s
+B_latch_L1_6 k=6 sampled: 2000000 structures, perfect=0, 167.0s
