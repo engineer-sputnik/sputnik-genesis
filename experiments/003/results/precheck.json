@@ -1,0 +1,395 @@
+{
+ "note": "identity checks against G002 (runs2.json) and expected initial scores",
+ "A_initial_identical_to_G002": true,
+ "B_initials_identical_to_G002": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "C_initial_identical_to_G002": true,
+ "per_run_identity": [
+  {
+   "group": "A",
+   "run": 0,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "44438c8236a266ba"
+  },
+  {
+   "group": "A",
+   "run": 1,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "e0d376990e70976a"
+  },
+  {
+   "group": "A",
+   "run": 2,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "811b16bfbad6129b"
+  },
+  {
+   "group": "A",
+   "run": 3,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "9e31dbbca59d4c62"
+  },
+  {
+   "group": "A",
+   "run": 4,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "33f885d1f13151aa"
+  },
+  {
+   "group": "A",
+   "run": 5,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "a083d32dc4c0eb39"
+  },
+  {
+   "group": "A",
+   "run": 6,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "79b0628cbe03988b"
+  },
+  {
+   "group": "A",
+   "run": 7,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "b05916d4e35c684f"
+  },
+  {
+   "group": "A",
+   "run": 8,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "bf2823740b816a21"
+  },
+  {
+   "group": "A",
+   "run": 9,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "d4c2304395145782"
+  },
+  {
+   "group": "A",
+   "run": 10,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "468e61ca4f17f02e"
+  },
+  {
+   "group": "A",
+   "run": 11,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "095652c1c8a72fee"
+  },
+  {
+   "group": "B",
+   "run": 0,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "44438c8236a266ba"
+  },
+  {
+   "group": "B",
+   "run": 1,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "e0d376990e70976a"
+  },
+  {
+   "group": "B",
+   "run": 2,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "811b16bfbad6129b"
+  },
+  {
+   "group": "B",
+   "run": 3,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "9e31dbbca59d4c62"
+  },
+  {
+   "group": "B",
+   "run": 4,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "33f885d1f13151aa"
+  },
+  {
+   "group": "B",
+   "run": 5,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "a083d32dc4c0eb39"
+  },
+  {
+   "group": "B",
+   "run": 6,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "79b0628cbe03988b"
+  },
+  {
+   "group": "B",
+   "run": 7,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "b05916d4e35c684f"
+  },
+  {
+   "group": "B",
+   "run": 8,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "bf2823740b816a21"
+  },
+  {
+   "group": "B",
+   "run": 9,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "d4c2304395145782"
+  },
+  {
+   "group": "B",
+   "run": 10,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "468e61ca4f17f02e"
+  },
+  {
+   "group": "B",
+   "run": 11,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "095652c1c8a72fee"
+  },
+  {
+   "group": "C",
+   "run": 0,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "44438c8236a266ba"
+  },
+  {
+   "group": "C",
+   "run": 1,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "e0d376990e70976a"
+  },
+  {
+   "group": "C",
+   "run": 2,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "811b16bfbad6129b"
+  },
+  {
+   "group": "C",
+   "run": 3,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "9e31dbbca59d4c62"
+  },
+  {
+   "group": "C",
+   "run": 4,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "33f885d1f13151aa"
+  },
+  {
+   "group": "C",
+   "run": 5,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "a083d32dc4c0eb39"
+  },
+  {
+   "group": "C",
+   "run": 6,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "79b0628cbe03988b"
+  },
+  {
+   "group": "C",
+   "run": 7,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "b05916d4e35c684f"
+  },
+  {
+   "group": "C",
+   "run": 8,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "bf2823740b816a21"
+  },
+  {
+   "group": "C",
+   "run": 9,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "d4c2304395145782"
+  },
+  {
+   "group": "C",
+   "run": 10,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "468e61ca4f17f02e"
+  },
+  {
+   "group": "C",
+   "run": 11,
+   "parent_unweighted_reproduced": true,
+   "first_mutation_identical": true,
+   "stream_c1_hash": "095652c1c8a72fee"
+  }
+ ],
+ "all_parent_scores_reproduced": true,
+ "all_first_mutations_identical": true,
+ "test_stream_8001_hash": "02e758750f6a23e8",
+ "test_stream_base_rates": {
+  "P_b1": 0.5132,
+  "P_q1": 0.4995,
+  "P_L": {
+   "1": 0.3252,
+   "2": 0.3384,
+   "3": 0.3364
+  }
+ },
+ "expected_initials_on_8001": {
+  "A_r6": {
+   "unweighted": 0.50927734375,
+   "weighted": 0.7066172164747219,
+   "C0/N0": [
+    859,
+    1025
+   ],
+   "C1/N1": [
+    184,
+    1023
+   ],
+   "by_bq": {
+    "0,0": [
+     1.0,
+     517
+    ],
+    "0,1": [
+     0.0,
+     480
+    ],
+    "1,0": [
+     0.6732,
+     508
+    ],
+    "1,1": [
+     0.3389,
+     543
+    ]
+   }
+  },
+  "B": [
+   {
+    "run": 0,
+    "unweighted": 0.517578125,
+    "weighted": 0.5096623072418505
+   },
+   {
+    "run": 1,
+    "unweighted": 0.517578125,
+    "weighted": 0.5096623072418505
+   },
+   {
+    "run": 2,
+    "unweighted": 0.482421875,
+    "weighted": 0.49033769275814953
+   },
+   {
+    "run": 3,
+    "unweighted": 0.482421875,
+    "weighted": 0.49033769275814953
+   },
+   {
+    "run": 4,
+    "unweighted": 0.4833984375,
+    "weighted": 0.48604333398399374
+   },
+   {
+    "run": 5,
+    "unweighted": 0.517578125,
+    "weighted": 0.5096623072418505
+   },
+   {
+    "run": 6,
+    "unweighted": 0.494140625,
+    "weighted": 0.49033769275814953
+   },
+   {
+    "run": 7,
+    "unweighted": 0.482421875,
+    "weighted": 0.49033769275814953
+   },
+   {
+    "run": 8,
+    "unweighted": 0.517578125,
+    "weighted": 0.5096623072418505
+   },
+   {
+    "run": 9,
+    "unweighted": 0.51708984375,
+    "weighted": 0.5094671091157524
+   },
+   {
+    "run": 10,
+    "unweighted": 0.482421875,
+    "weighted": 0.49033769275814953
+   },
+   {
+    "run": 11,
+    "unweighted": 0.517578125,
+    "weighted": 0.5096623072418505
+   }
+  ],
+  "C": {
+   "unweighted": 0.517578125,
+   "weighted": 0.5096623072418505
+  },
+  "landmark_xor_s_n1": {
+   "accuracy": 1.0,
+   "weighted": 1.0
+  },
+  "landmark_b_without_q": {
+   "accuracy": 0.50048828125,
+   "weighted": 0.8003123170017568
+  },
+  "landmark_constant0": {
+   "accuracy": 0.5005,
+   "note": "see C (out=d=0)"
+  }
+ }
+}
