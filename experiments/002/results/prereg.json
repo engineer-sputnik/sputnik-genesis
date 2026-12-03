@@ -1,0 +1,44 @@
+{
+ "groups": [
+  "A",
+  "B",
+  "C"
+ ],
+ "master_seed": 20261220,
+ "run_seeds": [
+  20261220,
+  20261221,
+  20261222,
+  20261223,
+  20261224,
+  20261225,
+  20261226,
+  20261227,
+  20261228,
+  20261229,
+  20261230,
+  20261231
+ ],
+ "b_seed0": 3200,
+ "n_runs_per_group": 12,
+ "n_candidates": 1000,
+ "max_nodes": 16,
+ "max_nodes_in_effect": 16,
+ "train_episodes": 64,
+ "test_episodes": 2048,
+ "analysis_episodes": 1024,
+ "test_seed_main": 8001,
+ "test_seed_analysis": 8003,
+ "g001_test_seed": 7001,
+ "trace_seed": 9001,
+ "train_seed_rule": "(run_seed * 1000003 + candidate) mod 2^32 (G001 rule)",
+ "acceptance": "candidate >= parent on the same fresh 64-episode stream (ties accepted) \u2014 G001",
+ "strong_result": "final main accuracy >= 0.95 on 2048-episode test",
+ "lead_empty_ticks": 4,
+ "env": {
+  "git_head": "7c66ba61d561dcf75b8012e24dc65eacaf2097c9",
+  "python": "3.13.18",
+  "nixpkgs_rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+  "platform": "Linux-7.0.1-x86_64-with-glibc2.42"
+ }
+}

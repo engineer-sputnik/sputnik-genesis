@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 
 from substrate import Structure, D  # noqa: E402
 from world import evaluate as evaluate_g001, episode_stream as g001_stream, MAIN_LENGTHS  # noqa: E402
-from world2 import evaluate2, episode_stream2, trace2  # noqa: E402
+from world2 import evaluate2, episode_stream2, trace2, prequery_scan  # noqa: E402
 from adapt_run import run_adaptation2, random_structure, training_stream2  # noqa: E402
 import adapt  # noqa: E402
 from fate import fate  # noqa: E402
@@ -144,7 +144,13 @@ def main():
             res = run_adaptation2(init, ident0, rs, N_CANDIDATES, TRAIN_EPISODES)
             fin = full_tests(res["final"], ms)
             traj = trajectory(res["history"], analysis_stream)
+            fin_st = Structure.from_json(fin["structure"])
+            pq = prequery_scan(fin_st, ms) if res["final_ident"] else {"node_eq_b_before_query": [], "output_before_query_eq_b": None}
+            inh = [(res["final_ident"][j], round(pq["node_eq_b_before_query"][j], 3)) for j in range(len(res["final_ident"])) if res["final_ident"][j].startswith("A")]
             run = {"group": g, "run": i, "seed": rs, "initial_structure": init.to_json(), "initial_ident": ident0,
+                   "inherited_alive_with_eq_b": inh, "A1_alive": "A1" in res["final_ident"],
+                   "A1_eq_b": next((v for idn, v in inh if idn == "A1"), None),
+                   "output_before_query_eq_b": pq["output_before_query_eq_b"],
                    "n_accepted": sum(h["accepted"] for h in res["history"]), "seconds": round(time.time() - t1, 1),
                    "final": fin, "final_ident": res["final_ident"],
                    "best_by_train": {"c": res["best_by_train_c"], "train_score": res["best_by_train_score"],
@@ -155,7 +161,7 @@ def main():
             print("%s run %2d: acc=%4d k=%2d main=%.3f cells(b,q)=%s L=%s restore=%s | traj first>=.95=%s final=%s max=%s (%.0fs)" % (
                 g, i, run["n_accepted"], fin["n_nodes"], fin["main"]["accuracy"], bq, L, fin["restore_reproduces_exactly"],
                 traj["first_c_ge_095"], traj["final"], traj["max"], time.time() - t1), flush=True)
-            json.dump(out, open("results/runs2.json", "w"), indent=1)
+            json.dump(out, open("results/runs2.json", "w"), separators=(",", ":"))
 
     # fate analysis for every run with final >= STRONG (all groups; A is the point)
     out["fate"] = []
@@ -167,7 +173,7 @@ def main():
             print("fate %s r%02d: %s | A1 alive=%s carries=%s used=%s | g001-world=%.3f | carriers=%s" % (
                 run["group"], run["run"], f["classification"], f["A1_alive"], f["A1_carries_b"], f["causally_used"],
                 f["g001_world_accuracy"], f["carriers_b_before_query"]), flush=True)
-    json.dump(out, open("results/runs2.json", "w"), indent=1)
+    json.dump(out, open("results/runs2.json", "w"), separators=(",", ":"))
 
     # traces: first successful A heir (else first successful anywhere)
     cand = [r for r in out["runs"] if r["final"]["main"]["accuracy"] >= STRONG]
@@ -176,7 +182,7 @@ def main():
         st = Structure.from_json(pick["final"]["structure"])
         out["traces"] = {"group": pick["group"], "run": pick["run"], "ident": pick["final_ident"], "structure": pick["final"]["compact"],
                          "ticks": [t for t in trace2(st, random.Random(TRACE_SEED), 6) if t["ep"] < 4]}
-    json.dump(out, open("results/runs2.json", "w"), indent=1)
+    json.dump(out, open("results/runs2.json", "w"), separators=(",", ":"))
 
     write_summary(out)
     print("total %.0fs" % (time.time() - t0))
